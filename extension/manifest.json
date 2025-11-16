@@ -16,8 +16,14 @@
     "48": "icons/gravestone.png",
     "128": "icons/gravestone.png"
   },
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/ghost.png"],
+      "matches": ["<all_urls>"]
+    }
+  ],
   "permissions": [
-    "storage",
+    "storage", 
     "notifications"
   ],
   "background": {
@@ -30,3 +36,5 @@
     }
   ]
 }
+
+

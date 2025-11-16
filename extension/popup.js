@@ -41,4 +41,14 @@ document.addEventListener("DOMContentLoaded", () => {
         console.log("Haunt clicked");
         // TODO: ghost chases mouse, scary messages, sound effects
     });
+
+    // When you click the ghost in the popup, toggle the overlay ghost in the page
+    ghost.addEventListener("click", () => {
+        chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+            const tab = tabs[0];
+            if (!tab) return;
+
+            chrome.tabs.sendMessage(tab.id, { action: "toggleGhost" });
+        });
+    });
 });
